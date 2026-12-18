@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ARES: Circuit Breaker — Connect the Circuit. Power the Lab.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/menu.css" />
+  <link rel="stylesheet" href="css/gameplay.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <!-- Ambient Background Canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- App Container -->
+  <div id="app" class="app-container">
+
+    <!-- ================= MAIN MENU ================= -->
+    <section id="screen-menu" class="screen active" aria-label="Main Menu">
+      <div class="menu-top-bar">
+        <button id="btn-sound-menu" class="icon-btn" aria-label="Toggle Sound" title="Toggle Sound">
+          <span class="sound-icon">🔊</span>
+        </button>
+        <button id="btn-fullscreen" class="icon-btn" aria-label="Toggle Fullscreen" title="Fullscreen">
+          <span>⛶</span>
+        </button>
+      </div>
+
+      <div class="menu-content glass-panel">
+        <div class="logo-wrapper">
+          <img
+            id="ares-logo"
+            src="assets/images/ares-logo.png"
+            alt="ARES Logo"
+            class="ares-logo"
+            onerror="this.style.display='none'; document.getElementById('ares-logo-svg').style.display='block';"
+          />
+          <svg id="ares-logo-svg" class="ares-logo-svg" viewBox="0 0 320 260" style="display:none;" aria-label="ARES Logo">
+            <defs>
+              <linearGradient id="whiteGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="100%" stop-color="#D9E2FF"/>
+              </linearGradient>
+              <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="50%">
+                <stop offset="0%" stop-color="#FF922E"/>
+                <stop offset="100%" stop-color="#FFB04A"/>
+              </linearGradient>
+            </defs>
+            <path d="M36 195 L122 68 Q128 58 140 58 L162 58 Q174 58 180 68 L212 112 L176 132 L145 86 Q142 82 138 86 L86 168 Z" fill="url(#whiteGrad)"/>
+            <path d="M188 132 L218 176 L252 192 L214 192 Q206 192 201 183 L180 147 Z" fill="url(#whiteGrad)"/>
+            <path d="M98 162 C150 128, 224 104, 266 118 C286 125, 282 152, 240 166 C256 150, 250 136, 224 134 C192 132, 142 148, 104 168 Z" fill="url(#orangeGrad)"/>
+            <path d="M232 42 C234 62, 238 67, 258 70 C238 73, 234 78, 232 98 C230 78, 226 73, 206 70 C226 67, 230 62, 232 42 Z" fill="url(#orangeGrad)"/>
+          </svg>
+        </div>
+
+        <p class="menu-eyebrow">ARES IOT LAB NETWORK</p>
+        <h1 class="game-title">CIRCUIT <span>BREAKER</span></h1>
+        <p class="tagline">Connect the Circuit. Power the Lab.</p>
+
+        <div class="menu-actions">
+          <button id="btn-play" class="btn btn-primary btn-lg">
+            <span>⚡ PLAY GAME</span>
+          </button>
+          <button id="btn-howto" class="btn btn-secondary">
+            <span>📖 HOW TO PLAY</span>
+          </button>
+        </div>
+
+        <!-- Leaderboard / Best Score Strip (Clickable) -->
+        <button id="best-score-strip" class="best-score-strip glass-subpanel" type="button" aria-label="Open Leaderboard and Best Scores">
+          <div class="best-score-item">
+            <span class="label">PERSONAL BEST</span>
+            <span id="menu-best-score" class="value orange">0 pts</span>
+          </div>
+          <div class="divider"></div>
+          <div class="best-score-item">
+            <span class="label">MISSIONS CLEARED</span>
+            <span id="menu-cleared-count" class="value blue">0 / 3</span>
+          </div>
+        </button>
+
+        <div class="menu-footer">
+          <span>v1.0.0 • Exhibition Edition</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW TO PLAY ================= -->
+    <section id="screen-howto" class="screen" aria-label="How to Play">
+      <div class="modal-panel glass-panel">
+        <div class="panel-header">
+          <h2>HOW TO PLAY</h2>
+          <button class="btn-close" data-back="menu" aria-label="Back">✕</button>
+        </div>
+
+        <div class="tutorial-grid">
+          <div class="tutorial-card">
+            <div class="tut-visual"><div class="mini-tile source"><span>⚡</span></div></div>
+            <h3>1. Find Power Source</h3>
+            <p>Locate the glowing orange core where energy originates.</p>
+          </div>
+          <div class="tutorial-card">
+            <div class="tut-visual"><div class="mini-tile rotate-demo"><span>↻</span></div></div>
+            <h3>2. Rotate Circuit Tiles</h3>
+            <p>Click/Tap to rotate 90° clockwise. Right-click or Shift+Click for counter-clockwise.</p>
+          </div>
+          <div class="tutorial-card">
+            <div class="tut-visual"><div class="mini-tile connected"><span>━</span></div></div>
+            <h3>3. Connect Paths</h3>
+            <p>Match circuit tracks so energy flows seamlessly from tile to tile.</p>
+          </div>
+          <div class="tutorial-card">
+            <div class="tut-visual"><div class="mini-tile device-on"><span>💻</span></div></div>
+            <h3>4. Power All Devices</h3>
+            <p>Light up every target computer terminal in the lab network.</p>
+          </div>
+          <div class="tutorial-card">
+            <div class="tut-visual"><div class="mini-tile timer-vis"><span>⏱️</span></div></div>
+            <h3>5. Beat the Clock</h3>
+            <p>Complete the mission before time expires and minimize moves for higher scores.</p>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <button class="btn btn-secondary" data-back="menu">BACK</button>
+          <button id="btn-howto-start" class="btn btn-primary">START MISSION</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LEVEL SELECT ================= -->
+    <section id="screen-levels" class="screen" aria-label="Level Selection">
+      <div class="modal-panel glass-panel wide">
+        <div class="panel-header">
+          <div>
+            <h2>SELECT MISSION</h2>
+            <p class="subtitle">Restore laboratory power nodes across escalating network grids.</p>
+          </div>
+          <button class="btn-close" data-back="menu" aria-label="Back">✕</button>
+        </div>
+
+        <div id="level-cards" class="level-grid"></div>
+
+        <div class="panel-footer">
+          <button class="btn btn-secondary" data-back="menu">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GAMEPLAY SCREEN ================= -->
+    <section id="screen-game" class="screen" aria-label="Gameplay">
+      <!-- Top HUD -->
+      <header class="hud-bar glass-panel">
+        <div class="hud-left">
+          <button id="btn-pause" class="icon-btn" aria-label="Pause Game" title="Pause">⏸</button>
+          <div class="hud-mission">
+            <span id="hud-level-badge" class="badge">LEVEL 1</span>
+            <span id="hud-objective" class="objective-text">Power all devices</span>
+          </div>
+        </div>
+
+        <div class="hud-stats">
+          <div class="stat-pill timer-pill" id="timer-pill">
+            <span class="stat-label">TIME</span>
+            <span id="hud-timer" class="stat-value">01:30</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">SCORE</span>
+            <span id="hud-score" class="stat-value orange">0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">MOVES</span>
+            <span id="hud-moves" class="stat-value">0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">DEVICES</span>
+            <span id="hud-devices" class="stat-value blue">0/1</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Instruction Banner Above Board -->
+      <div class="board-instruction" aria-live="polite">
+        <span class="inst-dot"></span>
+        <span>Tap or click a circuit tile to rotate it.</span>
+      </div>
+
+      <!-- Main Board Area -->
+      <main class="board-stage">
+        <div class="board-frame" id="board-frame">
+          <span class="frame-bolt tl"></span>
+          <span class="frame-bolt tr"></span>
+          <span class="frame-bolt bl"></span>
+          <span class="frame-bolt br"></span>
+
+          <div id="board-grid" class="board-grid" role="grid" aria-label="Circuit Puzzle Board"></div>
+
+          <canvas id="board-fx" class="board-fx" aria-hidden="true"></canvas>
+
+          <div id="success-banner" class="success-banner hidden" aria-live="assertive">
+            <div class="success-banner-inner">
+              <span class="success-icon">⚡</span>
+              <span class="success-text">CIRCUIT RESTORED — ALL DEVICES ONLINE</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="game-toast" class="game-toast" aria-live="polite"></div>
+      </main>
+
+      <!-- Bottom Controls -->
+      <footer class="controls-bar">
+        <button id="btn-hint" class="btn btn-control" type="button">
+          <span>💡 HINT (-50)</span>
+        </button>
+        <button id="btn-restart" class="btn btn-control" type="button">
+          <span>🔄 RESET</span>
+        </button>
+        <button id="btn-pause-bottom" class="btn btn-control" type="button">
+          <span>⏸ PAUSE</span>
+        </button>
+        <button id="btn-game-menu" class="btn btn-control" type="button">
+          <span>🏠 MENU</span>
+        </button>
+      </footer>
+    </section>
+
+    <!-- ================= PAUSE OVERLAY ================= -->
+    <div id="overlay-pause" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal-card glass-panel">
+        <h2 id="pause-title">MISSION PAUSED</h2>
+        <p class="muted">System standby. Circuit state preserved.</p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="btn btn-primary" type="button">RESUME</button>
+          <button id="btn-pause-restart" class="btn btn-secondary" type="button">RESET MISSION</button>
+          <button id="btn-pause-exit" class="btn btn-secondary" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= VICTORY OVERLAY ================= -->
+    <div id="overlay-victory" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="vic-title">
+      <div class="modal-card glass-panel victory-card">
+        <div class="victory-glow" aria-hidden="true"></div>
+        <div class="rating-badge" id="vic-rating">S</div>
+        <h2 id="vic-title">MISSION COMPLETE</h2>
+        <p id="vic-subtitle" class="subtitle">All laboratory devices powered online.</p>
+
+        <div class="score-breakdown">
+          <div class="score-row">
+            <span>Base Mission Score</span>
+            <strong id="vic-base">500</strong>
+          </div>
+          <div class="score-row">
+            <span>Time Bonus</span>
+            <strong id="vic-time-bonus" class="green">+0</strong>
+          </div>
+          <div class="score-row">
+            <span>Efficiency Bonus</span>
+            <strong id="vic-eff-bonus" class="blue">+0</strong>
+          </div>
+          <div class="score-row total">
+            <span>FINAL SCORE</span>
+            <strong id="vic-total" class="orange">0</strong>
+          </div>
+        </div>
+
+        <div class="vic-meta">
+          <span>Time: <strong id="vic-time">00:00</strong></span>
+          <span>Moves: <strong id="vic-moves">0</strong></span>
+          <span id="vic-best-tag" class="new-best hidden">★ NEW BEST!</span>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-vic-next" class="btn btn-primary" type="button">NEXT MISSION</button>
+          <button id="btn-vic-replay" class="btn btn-secondary" type="button">PLAY AGAIN</button>
+          <button id="btn-vic-menu" class="btn btn-secondary" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= GAME OVER OVERLAY ================= -->
+    <div id="overlay-gameover" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="go-title">
+      <div class="modal-card glass-panel gameover-card">
+        <h2 id="go-title" class="error-text">POWER FAILURE</h2>
+        <p class="subtitle">Time expired before the circuit network was restored.</p>
+
+        <div class="score-breakdown">
+          <div class="score-row">
+            <span>Mission Score</span>
+            <strong id="go-score" class="orange">0</strong>
+          </div>
+          <div class="score-row">
+            <span>Devices Powered</span>
+            <strong id="go-devices">0/1</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-go-retry" class="btn btn-primary" type="button">RETRY MISSION</button>
+          <button id="btn-go-menu" class="btn btn-secondary" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CONFIRMATION OVERLAY ================= -->
+    <div id="overlay-confirm" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <div class="modal-card glass-panel">
+        <h2 id="confirm-title">CONFIRM ACTION</h2>
+        <p id="confirm-desc" class="subtitle">Are you sure you want to proceed?</p>
+        <div class="modal-actions">
+          <button id="btn-confirm-yes" class="btn btn-primary" type="button">CONFIRM</button>
+          <button id="btn-confirm-no" class="btn btn-secondary" type="button">CANCEL</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= LEADERBOARD OVERLAY ================= -->
+    <div id="overlay-leaderboard" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+      <div class="modal-card glass-panel">
+        <h2 id="lb-title">LOCAL LEADERBOARD</h2>
+        <p class="subtitle">Personal best scores stored locally on this device.</p>
+        <div id="leaderboard-list" class="score-breakdown"></div>
+        <div class="modal-actions">
+          <button id="btn-leaderboard-close" class="btn btn-primary" type="button">CLOSE</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/puzzle.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

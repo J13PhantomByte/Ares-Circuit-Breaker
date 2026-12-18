@@ -1,0 +1,55 @@
+@keyframes screenFadeIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Actual energy pulse moving along solved circuit edges */
+@keyframes energyFlow {
+  from { stroke-dashoffset: 36; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes tileClickPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+@keyframes sourcePulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes timerPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes hintPulse {
+  0%, 100% {
+    border-color: var(--orange-bright);
+    box-shadow: 0 0 0 0 rgba(255, 146, 46, 0.75), inset 0 0 12px rgba(255, 146, 46, 0.4);
+  }
+  50% {
+    border-color: #FFFFFF;
+    box-shadow: 0 0 22px 6px rgba(255, 146, 46, 0.9), inset 0 0 18px rgba(255, 146, 46, 0.6);
+  }
+}
+
+@keyframes pulseRotateDemo {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(90deg); }
+}
+
+@keyframes bannerPop {
+  from { opacity: 0; transform: scale(0.84); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
